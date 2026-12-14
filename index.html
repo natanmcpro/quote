@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://quote.ncpro.co.il/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<style>body{font-family:Arial,sans-serif;text-align:center;padding:40px;color:#303b32}</style>
+<style>html,body{margin:0;height:100%}body{font-family:Arial,sans-serif;text-align:center;color:#303b32}iframe{border:0;width:100%;height:100%;display:block}p{padding:40px}</style>
 </head>
 <body>
 <p>פותח את ההצעה…</p>
@@ -19,8 +19,10 @@
 // כתובת ה-exec של Google Apps Script (להדביק את הכתובת המלאה מ"ניהול פריסות")
 var EXEC = 'https://script.google.com/macros/s/AKfycbzVncI8xZLN-ls5O-6ZUn8_GF7KlUgKOrLhmAGqSJ9fvEpgOae99KapOAeOZosTHzNI/exec';
 var q = (location.search.match(/[?&]q=([A-Za-z0-9_-]+)/) || [])[1];
-if (q) location.replace(EXEC + '?q=' + q);
-else document.body.innerHTML = '<p>הקישור לא תקין. בקשו מ־NCPRO לשלוח אותו שוב: 050-6286982</p>';
+if (q) {
+  // נטען בתוך הדף (לא מעבר לכתובת של גוגל), כדי שבטלפון זה לא ייפתח באפליקציית Google Drive
+  document.body.innerHTML = '<iframe src="' + EXEC + '?q=' + q + '" allow="clipboard-write" title="הצעת מחיר NCPRO"></iframe>';
+} else document.body.innerHTML = '<p>הקישור לא תקין. בקשו מ־NCPRO לשלוח אותו שוב: 050-6286982</p>';
 </script>
 </body>
 </html>
